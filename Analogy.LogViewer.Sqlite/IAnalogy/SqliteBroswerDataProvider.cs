@@ -59,7 +59,7 @@ namespace Analogy.LogViewer.Sqlite.IAnalogy
             //nop
         }
 
-        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, CancellationToken token, ILogMessageCreatedHandler messagesHandler)
+        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             using (var conn = new SqliteConnection($"Data Source={fileName};Mode=readonly"))
             {
